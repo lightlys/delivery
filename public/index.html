@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Delivery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>🍕 Delivery</h1>
+    <nav>
+      <button data-secao="cardapio" class="ativo">Cardápio</button>
+      <button data-secao="pedidos">Pedidos</button>
+      <button data-secao="produtos">Produtos</button>
+      <button data-secao="categorias">Categorias</button>
+      <button data-secao="clientes">Clientes</button>
+    </nav>
+  </header>
+
+  <div id="aviso" class="aviso" hidden></div>
+
+  <main>
+    <!-- SEÇÃO 1: cards de produtos (dinâmico) -->
+    <section id="secao-cardapio" class="secao">
+      <h2>Cardápio</h2>
+      <label>Filtrar: <select id="filtro-categoria"></select></label>
+      <div id="cards-produtos" class="grid"></div>
+    </section>
+
+    <!-- SEÇÃO 2: pedidos (selects dinâmicos, carrinho e lista) -->
+    <section id="secao-pedidos" class="secao" hidden>
+      <h2>Novo pedido</h2>
+      <form id="form-pedido" class="form">
+        <label>Cliente <select id="pedido-cliente" required></select></label>
+        <div class="linha">
+          <label>Produto <select id="pedido-produto"></select></label>
+          <label>Qtd <input type="number" id="pedido-qtd" min="1" value="1"></label>
+          <button type="button" id="btn-add-item">Adicionar</button>
+        </div>
+        <ul id="carrinho" class="carrinho"></ul>
+        <p>Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+        <label>Observação <input type="text" id="pedido-obs" maxlength="255"></label>
+        <button type="submit">Finalizar pedido</button>
+      </form>
+
+      <h2>Pedidos realizados</h2>
+      <div id="lista-pedidos"></div>
+    </section>
+
+    <!-- SEÇÃO 3: tabela administrativa de produtos -->
+    <section id="secao-produtos" class="secao" hidden>
+      <h2>Produtos</h2>
+      <form id="form-produto" class="form">
+        <input type="hidden" name="id">
+        <label>Nome <input name="nome" required maxlength="100"></label>
+        <label>Descrição <input name="descricao" maxlength="255"></label>
+        <label>Preço <input name="preco" type="number" step="0.01" min="0" required></label>
+        <label>Categoria <select name="categoriaId" required></select></label>
+        <label class="check"><input name="disponivel" type="checkbox" checked> Disponível</label>
+        <div class="linha"><button type="submit">Salvar</button><button type="reset" class="secundario">Limpar</button></div>
+      </form>
+      <table><thead><tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Disp.</th><th>Ações</th></tr></thead>
+        <tbody id="tabela-produtos"></tbody></table>
+    </section>
+
+    <!-- Categorias -->
+    <section id="secao-categorias" class="secao" hidden>
+      <h2>Categorias</h2>
+      <form id="form-categoria" class="form">
+        <input type="hidden" name="id">
+        <label>Nome <input name="nome" required maxlength="60"></label>
+        <div class="linha"><button type="submit">Salvar</button><button type="reset" class="secundario">Limpar</button></div>
+      </form>
+      <table><thead><tr><th>ID</th><th>Nome</th><th>Ações</th></tr></thead>
+        <tbody id="tabela-categorias"></tbody></table>
+    </section>
+
+    <!-- Clientes -->
+    <section id="secao-clientes" class="secao" hidden>
+      <h2>Clientes</h2>
+      <form id="form-cliente" class="form">
+        <input type="hidden" name="id">
+        <label>Nome <input name="nome" required maxlength="100"></label>
+        <label>Telefone <input name="telefone" required maxlength="20"></label>
+        <label>Endereço <input name="endereco" required maxlength="255"></label>
+        <div class="linha"><button type="submit">Salvar</button><button type="reset" class="secundario">Limpar</button></div>
+      </form>
+      <table><thead><tr><th>ID</th><th>Nome</th><th>Telefone</th><th>Endereço</th><th>Ações</th></tr></thead>
+        <tbody id="tabela-clientes"></tbody></table>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
